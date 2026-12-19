@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const sections = [
   { id: "home", label: "Главная" },
   { id: "about", label: "Обо мне" },
+  { id: "skills", label: "Навыки" },
 ];
 
 export function SiteHeader() {

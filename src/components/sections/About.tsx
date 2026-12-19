@@ -148,6 +148,10 @@ export function About() {
             <span data-about-heading>Мои интересы</span>
           </span>
         </h2>
+        <p data-about-copy>
+          Для меня разработка — это сочетание логики, творчества и постоянного
+          развития.
+        </p>
       </div>
 
       <div className="about-v2__content">
@@ -159,7 +163,7 @@ export function About() {
           </p>
           <p data-about-copy>
             Участвовал в коммерческой разработке веб-ресурса и продолжаю
-            развивать новыки процесса создания продукта.
+            развивать навыки процесса создания продукта.
           </p>
           <a className="about-v2__link" href="#skills" data-about-copy>
             <span>К профессиональным навыкам</span>
@@ -167,48 +171,52 @@ export function About() {
           </a>
         </div>
 
-        <div className="about-v2__code" data-code-window>
-          <div className="code-window__bar">
-            <div>
-              <span />
-              <span />
-              <span />
-            </div>
-            <span>AboutMe.tsx</span>
-            <span>TSX</span>
-          </div>
-          <div
-            className="code-window__body"
-            aria-label="Анимируемый фрагмент кода"
-          >
-            {codeLines.map((line) => (
-              <div
-                className="code-window__line"
-                data-code-line
-                key={line.number}
-              >
-                <span className="code-window__number">{line.number}</span>
-                <code>{line.text}</code>
+        <div className="about-v2__visual">
+          <div className="about-v2__code" data-code-window>
+            <div className="code-window__bar">
+              <div>
+                <span />
+                <span />
+                <span />
               </div>
-            ))}
-            <span className="code-window__cursor" aria-hidden="true" />
+              <span>AboutMe.tsx</span>
+              <span>TSX</span>
+            </div>
+            <div
+              className="code-window__body"
+              aria-label="Анимируемый фрагмент кода"
+            >
+              {codeLines.map((line) => (
+                <div
+                  className="code-window__line"
+                  data-code-line
+                  key={line.number}
+                >
+                  <span className="code-window__number">{line.number}</span>
+                  <code>{line.text}</code>
+                </div>
+              ))}
+              <span className="code-window__cursor" aria-hidden="true" />
+            </div>
           </div>
+
+          <figure className="about-v2__photo" data-about-photo>
+            <div>
+              <Image
+                src="/images/experience/practice-1.png"
+                alt="Практика в процессе разработки"
+                fill
+                sizes="(max-width: 760px) 88vw, 46vw"
+              />
+            </div>
+            <figcaption>
+              <span>Коммерческая разработка</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
-      <figure className="about-v2__photo" data-about-photo>
-        <div>
-          <Image
-            src="/images/experience/practice-1.png"
-            alt="Практика в процессе разработки"
-            fill
-            sizes="(max-width: 760px) 88vw, 46vw"
-          />
-        </div>
-        <figcaption>
-          <span>Коммерческая разработка</span>
-        </figcaption>
-      </figure>
+      <div className="about-v2__footer-line" aria-hidden="true" />
     </section>
   );
 }
