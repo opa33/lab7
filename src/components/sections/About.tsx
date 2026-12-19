@@ -32,25 +32,6 @@ export function About() {
       ).matches;
       if (reducedMotion) return;
 
-      const hero = document.getElementById("home");
-      if (hero) {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: hero,
-              start: "bottom bottom",
-              end: "bottom top",
-              scrub: 0.75,
-              invalidateOnRefresh: true,
-            },
-          })
-          .fromTo(
-            section,
-            { y: window.innerHeight, scale: 1 },
-            { y: 0, scale: 1, ease: "none" },
-          );
-      }
-
       gsap
         .timeline({
           scrollTrigger: {

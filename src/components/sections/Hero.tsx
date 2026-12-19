@@ -15,6 +15,7 @@ export function Hero() {
     () => {
       const section = sectionRef.current;
       if (!section) return;
+      const stage = section.querySelector<HTMLElement>(".hero-v3__stage");
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -68,8 +69,15 @@ export function Hero() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () =>
-            `+=${Math.max(section.offsetHeight - window.innerHeight, 1)}`,
+          end: () => {
+            const transitionDistance = window.innerHeight;
+            const animationDistance =
+              section.offsetHeight -
+                (stage?.offsetHeight ?? window.innerHeight) -
+              transitionDistance;
+
+            return `+=${Math.max(animationDistance, 1)}`;
+          },
           scrub: 0.8,
           invalidateOnRefresh: true,
         },

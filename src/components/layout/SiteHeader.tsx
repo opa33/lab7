@@ -1,79 +1,71 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+const sections = [
+  { id: "home", label: "Главная" },
+  { id: "about", label: "Обо мне" },
+];
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [activeId, setActiveId] = useState(sections[0].id);
 
   useEffect(() => {
-    const sections = ["home", "about", "interests", "portfolio", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
-      },
-      { rootMargin: "-38% 0px -38% 0px", threshold: [0, 0.1, 0.5, 1] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    let frame = 0;
 
-  const closeMenu = useCallback(() => {
-    setMenuOpen(false);
-    menuButtonRef.current?.focus();
-  }, []);
+    const updateActiveSection = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const marker = window.innerHeight * 0.4;
+        let currentId = sections[0].id;
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+        for (const section of sections) {
+          const element = document.getElementById(section.id);
+          if (element && element.getBoundingClientRect().top <= marker) {
+            currentId = section.id;
+          }
+        }
+
+        setActiveId((previousId) =>
+          previousId === currentId ? previousId : currentId,
+        );
+      });
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [closeMenu, menuOpen]);
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
 
   return (
-    <header className="site-header">
-      <nav className="site-nav" aria-label="Основная навигация">
-        <a className={activeSection === "home" ? "is-active" : undefined} aria-current={activeSection === "home" ? "location" : undefined} href="#home">Главная</a>
-        <a className={activeSection === "about" ? "is-active" : undefined} aria-current={activeSection === "about" ? "location" : undefined} href="#about">Обо мне</a>
-        <a className={activeSection === "interests" ? "is-active" : undefined} aria-current={activeSection === "interests" ? "location" : undefined} href="#interests">Интересы</a>
-        <a className={activeSection === "portfolio" ? "is-active" : undefined} aria-current={activeSection === "portfolio" ? "location" : undefined} href="#portfolio">Портфолио</a>
-      </nav>
+    <nav className="side-nav" aria-label="Навигация по разделам">
+      <span className="side-nav__line" aria-hidden="true" />
+      {sections.map((section, index) => {
+        const isActive = activeId === section.id;
 
-      <button
-        ref={menuButtonRef}
-        className="menu-toggle"
-        type="button"
-        aria-expanded={menuOpen}
-        aria-controls="mobile-navigation"
-        aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span>{menuOpen ? "ЗАКРЫТЬ" : "МЕНЮ"}</span>
-        <span className="menu-toggle__icon" aria-hidden="true">{menuOpen ? "×" : "+"}</span>
-      </button>
-      <nav
-        className={`mobile-nav${menuOpen ? " mobile-nav--open" : ""}`}
-        id="mobile-navigation"
-        aria-label="Мобильная навигация"
-        aria-hidden={!menuOpen}
-      >
-        <a className={activeSection === "home" ? "is-active" : undefined} aria-current={activeSection === "home" ? "location" : undefined} href="#home" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Главная</a>
-        <a className={activeSection === "about" ? "is-active" : undefined} aria-current={activeSection === "about" ? "location" : undefined} href="#about" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Обо мне</a>
-        <a className={activeSection === "interests" ? "is-active" : undefined} aria-current={activeSection === "interests" ? "location" : undefined} href="#interests" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Интересы</a>
-        <a className={activeSection === "portfolio" ? "is-active" : undefined} aria-current={activeSection === "portfolio" ? "location" : undefined} href="#portfolio" tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>Портфолио</a>
-      </nav>
-
-      <a className="header-contact" href="mailto:veshtemov37@gmail.com">
-        Написать <span aria-hidden="true">↗</span>
-      </a>
-    </header>
+        return (
+          <a
+            className={isActive ? "is-active" : undefined}
+            href={`#${section.id}`}
+            key={section.id}
+            aria-label={`${String(index + 1).padStart(2, "0")}. ${section.label}`}
+            aria-current={isActive ? "location" : undefined}
+          >
+            <span className="side-nav__number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="side-nav__label" aria-hidden="true">
+              {section.label}
+            </span>
+          </a>
+        );
+      })}
+    </nav>
   );
 }

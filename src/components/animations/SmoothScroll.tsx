@@ -16,6 +16,7 @@ export function SmoothScroll() {
       easing: (value) => 1 - Math.pow(1 - value, 4),
       smoothWheel: true,
       wheelMultiplier: 0.92,
+      anchors: true,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
