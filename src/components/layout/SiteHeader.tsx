@@ -6,6 +6,8 @@ const sections = [
   { id: "home", label: "Главная" },
   { id: "about", label: "Обо мне" },
   { id: "skills", label: "Навыки" },
+  { id: "projects", label: "Портфолио" },
+  { id: "gallery", label: "Галерея" },
 ];
 
 export function SiteHeader() {

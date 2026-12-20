@@ -158,6 +158,71 @@ export function Skills() {
     { scope: sectionRef, dependencies: [activeIndex], revertOnUpdate: true },
   );
 
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const card = section?.querySelector<HTMLElement>("[data-skills-card]");
+      const previousSection = section?.previousElementSibling;
+      const nextSection = section?.nextElementSibling;
+
+      if (!section || !card || !(previousSection instanceof HTMLElement)) return;
+
+      const media = gsap.matchMedia();
+
+      media.add(
+        "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.fromTo(
+            card,
+            { xPercent: 100 },
+            {
+              xPercent: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "top top",
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+
+          gsap.fromTo(
+            previousSection,
+            { filter: "blur(0px) brightness(1)" },
+            {
+              filter: "blur(4px) brightness(0.4)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: previousSection,
+                start: "bottom bottom",
+                endTrigger: section,
+                end: "top top",
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+
+          ScrollTrigger.create({
+            trigger: previousSection,
+            start: "bottom bottom",
+            endTrigger: nextSection ?? section,
+            end: "top top",
+            pin: previousSection,
+            pinSpacing: false,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          });
+        },
+      );
+
+      return () => media.revert();
+    },
+    { scope: sectionRef },
+  );
+
   const handleCategoryKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
   ) => {
@@ -194,7 +259,7 @@ export function Skills() {
       ref={sectionRef}
       aria-labelledby="skills-title"
     >
-      <div className="skills-v3__inner">
+      <div className="skills-v3__inner" data-skills-card>
         <div className="skills-v3__meta" data-skills-meta>
           <span>03</span>
           <span aria-hidden="true">/</span>
