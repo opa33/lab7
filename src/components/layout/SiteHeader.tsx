@@ -29,6 +29,14 @@ export function SiteHeader() {
           }
         }
 
+        const contactSection = document.getElementById("contact");
+        if (
+          contactSection &&
+          contactSection.getBoundingClientRect().top <= marker
+        ) {
+          currentId = "contact";
+        }
+
         setActiveId((previousId) =>
           previousId === currentId ? previousId : currentId,
         );
@@ -69,6 +77,14 @@ export function SiteHeader() {
           </a>
         );
       })}
+      <a
+        className={`side-nav__contact${activeId === "contact" ? " is-active" : ""}`}
+        href="#contact"
+        aria-current={activeId === "contact" ? "location" : undefined}
+      >
+        <span>Связаться</span>
+        <span aria-hidden="true">↘</span>
+      </a>
     </nav>
   );
 }

@@ -6,6 +6,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <Skills />
         <Projects />
         <Gallery />
+        <Contact />
       </main>
       <Footer />
     </>
