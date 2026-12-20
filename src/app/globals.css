@@ -299,7 +299,7 @@ button:focus-visible {
   align-items: baseline;
   margin: 0;
   color: transparent;
-  font: 700 clamp(7rem, 13vw, 13.5rem)/0.82 var(--body-font);
+  font: 700 clamp(5rem, 6vw, 8.5rem)/0.82 var(--body-font);
   letter-spacing: -0.05em;
   background: linear-gradient(
     118deg,

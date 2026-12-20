@@ -8,14 +8,9 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type FormStatus = {
-  type: "success" | "error";
+  type: "success";
   message: string;
 } | null;
-
-type ContactResponse = {
-  success?: boolean;
-  error?: string;
-};
 
 const contacts = [
   {
@@ -45,7 +40,6 @@ const contacts = [
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<FormStatus>(null);
 
   useGSAP(
@@ -149,50 +143,20 @@ export function Contact() {
     { scope: sectionRef },
   );
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const subject = encodeURIComponent(`Сообщение с сайта от ${name}`);
+    const body = encodeURIComponent(`Имя: ${name}\nEmail: ${email}\n\n${message}`);
 
-    setIsSubmitting(true);
-    setStatus(null);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-        }),
-      });
-      const result = (await response.json()) as ContactResponse;
-
-      if (!response.ok || !result.success) {
-        setStatus({
-          type: "error",
-          message:
-            result.error ??
-            "Не удалось отправить сообщение. Попробуйте ещё раз.",
-        });
-        return;
-      }
-
-      form.reset();
-      setStatus({
-        type: "success",
-        message: "Спасибо! Сообщение отправлено.",
-      });
-    } catch {
-      setStatus({
-        type: "error",
-        message:
-          "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    setStatus({
+      type: "success",
+      message: "Письмо подготовлено. Завершите отправку в почтовом приложении.",
+    });
+    window.location.href = `mailto:veshtemov37@gmail.com?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -288,16 +252,14 @@ export function Contact() {
                     rows={3}
                   />
                 </label>
-                <button disabled={isSubmitting} type="submit">
-                  <span>
-                    {isSubmitting ? "Отправляем..." : "Отправить сообщение"}
-                  </span>
-                  <span aria-hidden="true">{isSubmitting ? "…" : "↗"}</span>
+                <button type="submit">
+                  <span>Открыть письмо</span>
+                  <span aria-hidden="true">↗</span>
                 </button>
                 <p
                   aria-live="polite"
                   className={`form-status${status ? ` form-status--${status.type}` : ""}`}
-                  role={status?.type === "error" ? "alert" : "status"}
+                  role="status"
                 >
                   {status?.message ?? ""}
                 </p>
