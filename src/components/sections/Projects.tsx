@@ -237,7 +237,6 @@ export function Projects() {
             <span aria-hidden="true">/</span>
             <span>портфолио</span>
           </span>
-          <span>разработка / дизайн</span>
         </div>
 
         <header className="projects-v1__heading" data-project-meta>

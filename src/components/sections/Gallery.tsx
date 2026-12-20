@@ -229,7 +229,6 @@ export function Gallery() {
               <span aria-hidden="true">/</span>
               <span>галлерея</span>
             </span>
-            <span>моменты вне экрана</span>
           </div>
 
           <header className="gallery__heading">

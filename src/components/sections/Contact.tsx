@@ -206,7 +206,6 @@ export function Contact() {
         <div className="contact__inner">
           <div className="contact__meta" data-contact-meta>
             <span>06 / контакты</span>
-            <span>Открыт к интересным проектам</span>
           </div>
 
           <h2 className="contact-title" id="contact-title">
