@@ -1,0 +1,13 @@
+meta:
+  environment: nodejs
+  toolchain:
+    name: npm
+    version: "20"
+build:
+  additionalCommands: npm run build
+run:
+  command: npm run start -- --hostname 0.0.0.0 --port 3000
+  containerPort: 3000
+  persistenceMount: /data
+  zeroDowntime: false
+  singleton: true
