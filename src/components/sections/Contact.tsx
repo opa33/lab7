@@ -172,7 +172,9 @@ export function Contact() {
       if (!response.ok || !result.success) {
         setStatus({
           type: "error",
-          message: result.error ?? "Не удалось отправить сообщение. Попробуйте ещё раз.",
+          message:
+            result.error ??
+            "Не удалось отправить сообщение. Попробуйте ещё раз.",
         });
         return;
       }
@@ -185,7 +187,8 @@ export function Contact() {
     } catch {
       setStatus({
         type: "error",
-        message: "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.",
+        message:
+          "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.",
       });
     } finally {
       setIsSubmitting(false);
@@ -201,102 +204,109 @@ export function Contact() {
     >
       <div className="contact__panel" ref={panelRef}>
         <div className="contact__inner">
-        <div className="contact__meta" data-contact-meta>
-          <span>06 / контакты</span>
-          <span>Открыт к интересным проектам</span>
-        </div>
-
-        <h2 className="contact-title" id="contact-title">
-          <span className="contact-title__mask">
-            <span data-contact-heading>Давайте</span>
-          </span>
-          <span className="contact-title__mask">
-            <span data-contact-heading>поговорим.</span>
-          </span>
-        </h2>
-
-        <div className="contact-content">
-          <div className="contact-info" data-contact-content>
-            <p className="contact-info__intro">
-              Есть идея, задача или проект? Напишите мне — обсудим, чем я могу
-              помочь.
-            </p>
-            <nav className="contact-links" aria-label="Способы связаться">
-              {contacts.map((contact, index) => (
-                <a
-                  href={contact.href}
-                  key={contact.label}
-                  target={contact.external ? "_blank" : undefined}
-                  rel={contact.external ? "noreferrer" : undefined}
-                >
-                  <span className="contact-links__index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="contact-links__label">{contact.label}</span>
-                  <strong className="contact-links__value">{contact.value}</strong>
-                  <span className="contact-links__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </nav>
+          <div className="contact__meta" data-contact-meta>
+            <span>06 / контакты</span>
+            <span>Открыт к интересным проектам</span>
           </div>
 
-          <div className="contact-form-wrap" data-contact-content>
-            <div className="contact-form-heading">
-              <span>Напишите мне</span>
-              <span>Ответ обычно не заставляет себя ждать</span>
-            </div>
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <label>
-                Имя
-                <input
-                  autoComplete="name"
-                  maxLength={100}
-                  name="name"
-                  placeholder="Как к вам обращаться?"
-                  required
-                />
-              </label>
-              <label>
-                Email
-                <input
-                  autoComplete="email"
-                  maxLength={254}
-                  name="email"
-                  placeholder="you@example.com"
-                  required
-                  type="email"
-                />
-              </label>
-              <label>
-                Сообщение
-                <textarea
-                  maxLength={5000}
-                  minLength={10}
-                  name="message"
-                  placeholder="Расскажите немного о задаче..."
-                  required
-                  rows={3}
-                />
-              </label>
-              <button disabled={isSubmitting} type="submit">
-                <span>{isSubmitting ? "Отправляем..." : "Отправить сообщение"}</span>
-                <span aria-hidden="true">{isSubmitting ? "…" : "↗"}</span>
-              </button>
-              <p
-                aria-live="polite"
-                className={`form-status${status ? ` form-status--${status.type}` : ""}`}
-                role={status?.type === "error" ? "alert" : "status"}
-              >
-                {status?.message ?? ""}
+          <h2 className="contact-title" id="contact-title">
+            <span className="contact-title__mask">
+              <span data-contact-heading>Давайте</span>
+            </span>
+            <span className="contact-title__mask">
+              <span data-contact-heading>поговорим.</span>
+            </span>
+          </h2>
+
+          <div className="contact-content">
+            <div className="contact-info" data-contact-content>
+              <p className="contact-info__intro">
+                Есть идея, задача или проект?
               </p>
-            </form>
+              <p className="contact-info__intro">
+                Напишите мне — обсудим, чем я могу помочь.
+              </p>
+              <nav className="contact-links" aria-label="Способы связаться">
+                {contacts.map((contact, index) => (
+                  <a
+                    href={contact.href}
+                    key={contact.label}
+                    target={contact.external ? "_blank" : undefined}
+                    rel={contact.external ? "noreferrer" : undefined}
+                  >
+                    <span className="contact-links__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="contact-links__label">
+                      {contact.label}
+                    </span>
+                    <strong className="contact-links__value">
+                      {contact.value}
+                    </strong>
+                    <span className="contact-links__arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="contact-form-wrap" data-contact-content>
+              <div className="contact-form-heading">
+                <span>Напишите мне</span>
+                <span>Ответ обычно не заставляет себя ждать</span>
+              </div>
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <label>
+                  Имя
+                  <input
+                    autoComplete="name"
+                    maxLength={100}
+                    name="name"
+                    placeholder="Как к вам обращаться?"
+                    required
+                  />
+                </label>
+                <label>
+                  Email
+                  <input
+                    autoComplete="email"
+                    maxLength={254}
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                    type="email"
+                  />
+                </label>
+                <label>
+                  Сообщение
+                  <textarea
+                    maxLength={5000}
+                    minLength={10}
+                    name="message"
+                    placeholder="Расскажите немного о задаче..."
+                    required
+                    rows={3}
+                  />
+                </label>
+                <button disabled={isSubmitting} type="submit">
+                  <span>
+                    {isSubmitting ? "Отправляем..." : "Отправить сообщение"}
+                  </span>
+                  <span aria-hidden="true">{isSubmitting ? "…" : "↗"}</span>
+                </button>
+                <p
+                  aria-live="polite"
+                  className={`form-status${status ? ` form-status--${status.type}` : ""}`}
+                  role={status?.type === "error" ? "alert" : "status"}
+                >
+                  {status?.message ?? ""}
+                </p>
+              </form>
+            </div>
           </div>
-        </div>
 
           <div className="contact__bottom" aria-hidden="true">
-            <span>Виталий · личное пространство</span>
             <span>Буду рад знакомству&nbsp; ↗</span>
           </div>
         </div>

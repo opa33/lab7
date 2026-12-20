@@ -1905,7 +1905,7 @@ button:focus-visible {
   display: block;
   overflow: hidden;
   font: 500 clamp(4rem, 9.5vw, 9.5rem)/0.82 var(--display-font);
-  letter-spacing: -0.09em;
+  letter-spacing: -0.03em;
 }
 .contact-title__mask:last-child {
   padding-right: clamp(5rem, 16vw, 11rem);
@@ -2094,26 +2094,77 @@ button:focus-visible {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 41;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: center;
-  padding: 2rem var(--gutter);
-  border-top: 1px solid var(--line);
-  background: #080808;
-  color: #777;
-  font: 500 0.58rem var(--display-font);
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--gutter);
+  border-top: 1px solid rgb(167 202 255 / 14%);
+  background:
+    radial-gradient(
+      ellipse at 83% 42%,
+      rgb(132 176 228 / 15%) 0%,
+      transparent 32%
+    ),
+    linear-gradient(135deg, #080808 0%, #080808 44%, #080d17 72%, #0a1020 100%);
+  color: #9aaac0;
+  font: 500 0.62rem var(--display-font);
 }
-.site-footer > div {
-  display: flex;
-  gap: 2rem;
+.site-footer::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    radial-gradient(circle, rgb(193 214 245 / 82%) 0 1px, transparent 1.35px),
+    radial-gradient(circle, rgb(13 38 78 / 84%) 0 1px, transparent 1.35px);
+  background-size: 7px 7px;
+  background-position:
+    0 0,
+    3.5px 3.5px;
+  content: "";
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0 70%, transparent 100%);
+}
+.site-footer > * {
+  position: relative;
+  z-index: 1;
 }
 .site-footer nav {
   display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.site-footer nav a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgb(154 170 192 / 18%);
+  border-radius: 999px;
+  background: rgb(8 13 23 / 45%);
+  color: #9aaac0;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 .site-footer a:hover {
-  color: #fff;
+  transform: translateY(-2px);
+  border-color: rgb(167 202 255 / 55%);
+  background: rgb(132 176 228 / 10%);
+  color: #eaf3ff;
+}
+.site-footer .back-to-top {
+  border-color: rgb(167 202 255 / 28%);
+  color: #c2d5ee;
 }
 
 @media (max-width: 1020px) {
@@ -2358,12 +2409,6 @@ button:focus-visible {
   }
   .contact__bottom {
     margin-top: 3rem;
-  }
-  .site-footer {
-    grid-template-columns: 1fr;
-  }
-  .site-footer > div {
-    justify-content: space-between;
   }
   .site-footer nav {
     flex-wrap: wrap;
