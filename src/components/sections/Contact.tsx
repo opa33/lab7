@@ -25,8 +25,8 @@ const contacts = [
   },
   {
     label: "Телефон",
-    value: "8 (992) 222-61-36",
-    href: "tel:+79922226136",
+    value: "8 (992) 222-22-22",
+    href: "tel:+799222222222",
   },
   {
     label: "Telegram",
